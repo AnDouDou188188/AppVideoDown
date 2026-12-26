@@ -6,9 +6,9 @@ HarmonyOS（ArkTS / ArkUI）开发的视频链接解析与下载工具：粘贴�
 
 ## 截图
 
-| 首页 | 视频号抓取 |
-| --- | --- |
-| ![首页](docs/screenshots/home.png) | ![视频号抓取](docs/screenshots/channels.png) |
+| 首页 | 视频号抓取 | 视频号抓取成功 |
+| --- | --- | --- |
+| ![首页](docs/screenshots/home.png) | ![视频号抓取](docs/screenshots/channels.png) | ![视频号抓取成功](docs/screenshots/channels-success.png) |
 
 ## 功能
 
@@ -16,7 +16,7 @@ HarmonyOS（ArkTS / ArkUI）开发的视频链接解析与下载工具：粘贴�
 - **剪贴板粘贴**：支持系统安全粘贴按钮，检测到剪贴板新内容时给出提示并自动解析
 - **视频预览**：解析后展示视频标题、作者、分辨率、时长，并内嵌播放器预览
 - **保存到相册**：下载进度实时显示，一键保存无水印视频；支持复制视频直链
-- **视频号短链专用下载**：针对 `weixin.qq.com/sph/…` 短链，内嵌元宝 WebView 自动填入、发送、播放并抓取视频直链，解密后保存到相册
+- **视频号短链专用下载**：针对 `weixin.qq.com/sph/…` 短链，点「一键自动」后在元宝 WebView 中自动填入短链 → 发送 → 自动播放 → 抓取视频直链 → 保存到相册（在系统弹窗点「允许」即可）
 
 ## 项目结构
 
