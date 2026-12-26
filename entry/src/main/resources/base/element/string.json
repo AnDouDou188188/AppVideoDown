@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "视频链接解析与下载"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "解析视频分享链接并保存原视频"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "视频提取器"
+    }
+  ]
+}
