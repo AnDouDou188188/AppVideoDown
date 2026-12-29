@@ -20,7 +20,7 @@ struct FeedbackPage {
     let contact: string = this.contactText.trim();
     let contactLine: string = contact.length > 0 ? contact : '未填写';
     return '【视频备份助手问题反馈】\n' +
-      '应用版本：1.0.1（1000001）\n' +
+      '应用版本：1.0.2（1000002）\n' +
       '应用包名：com.ayf.videodown\n' +
       '问题描述：' + description + '\n' +
       '联系方式：' + contactLine;

@@ -72,6 +72,6 @@ devecocli run --skip-build --device <设备序列号>
 
 ## 说明
 
-- 应用名称：视频备份助手；包名：com.ayf.videodown；当前版本：1.0.1（versionCode 1000001）。
+- 应用名称：视频备份助手；包名：com.ayf.videodown；当前版本：1.0.2（versionCode 1000002）。
 - `entry/src/main/resources/rawfile/enc.js` 与 `signer.html` 用于视频号直链解密与抓取辅助，`ChannelsPage.ets` 实现元宝登录态、WebView 抓包、自动填入/发送/播放/抓取/保存流程。
 - 各平台接口可能随官方更新而变化，解析失败时会给出提示。
