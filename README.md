@@ -11,13 +11,14 @@ HarmonyOS（ArkTS / ArkUI）开发的本地视频链接解析与个人备份工�
 - **保存到相册**：实时显示下载进度，通过系统弹窗确认后写入系统相册，完成后显示「视频保存完毕」全屏提示与 Toast
 - **复制直链**：复制解析出的视频直链
 - **隐私政策与用户协议**：应用内可查看（首页底部入口）
+- **问题反馈**：首页底部「问题反馈」→ 填写描述 → 复制反馈内容或跳转 GitHub Issues 提交
 - **隐私合规**：仅申请网络权限；仅在点击系统 `PasteButton` 后读取剪贴板；不集成第三方 SDK，不收集个人信息
 
 ## 官网与隐私政策
 
-- 官网（GitHub Pages）：https://andongdou188188.github.io/AppVideoDown/
-- 隐私政策：https://andongdou188188.github.io/AppVideoDown/privacy.html
-- 用户协议：https://andongdou188188.github.io/AppVideoDown/terms.html
+- 官网（GitHub Pages）：https://andoudou188188.github.io/AppVideoDown/
+- 隐私政策：https://andoudou188188.github.io/AppVideoDown/privacy.html
+- 用户协议：https://andoudou188188.github.io/AppVideoDown/terms.html
 - 项目仓库：https://github.com/AnDouDou188188/AppVideoDown
 - 网页源码位于 `docs/`（`index.html`、`privacy.html`、`terms.html`、`style.css`），在 GitHub 仓库 Settings > Pages 中启用 `main` 分支 `/docs` 目录即可发布。
 

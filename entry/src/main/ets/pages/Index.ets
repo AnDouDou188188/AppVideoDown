@@ -33,6 +33,13 @@ struct Index {
     this.getUIContext().getPromptAction().showToast({ message: message, duration: duration });
   }
 
+  private openPage(url: string): void {
+    try {
+      this.getUIContext().getRouter().pushUrl({ url: url });
+    } catch (error) {
+    }
+  }
+
   private updatePlatform(text: string): void {
     let url: string = extractUrl(text);
     if (url.length === 0) {
@@ -659,18 +666,23 @@ struct Index {
             .textAlign(TextAlign.Center)
             .width('100%')
             .margin({ top: 4 })
-          Text('查看《隐私政策与用户协议》')
-            .fontSize(12)
-            .fontColor($r('app.color.brand'))
-            .textAlign(TextAlign.Center)
-            .width('100%')
-            .margin({ bottom: this.parsed ? 110 : 28 })
-            .onClick(() => {
-              try {
-                this.getUIContext().getRouter().pushUrl({ url: 'pages/PrivacyPage' });
-              } catch (error) {
-              }
-            })
+          Row({ space: 18 }) {
+            Text('问题反馈')
+              .fontSize(12)
+              .fontColor($r('app.color.brand'))
+              .onClick(() => {
+                this.openPage('pages/FeedbackPage');
+              })
+            Text('隐私政策与用户协议')
+              .fontSize(12)
+              .fontColor($r('app.color.brand'))
+              .onClick(() => {
+                this.openPage('pages/PrivacyPage');
+              })
+          }
+          .width('100%')
+          .justifyContent(FlexAlign.Center)
+          .margin({ bottom: this.parsed ? 110 : 28 })
         }
         .width('100%')
         .padding({ left: 20, right: 20 })
