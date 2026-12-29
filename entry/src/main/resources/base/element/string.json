@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "视频链接解析与下载"
+      "value": "个人视频备份辅助工具"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "解析视频分享链接并保存原视频"
+      "value": "解析公开视频分享链接并保存个人备份"
     },
     {
       "name": "EntryAbility_label",
-      "value": "视频提取器"
+      "value": "视频备份助手"
     }
   ]
 }

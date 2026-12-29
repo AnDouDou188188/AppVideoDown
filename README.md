@@ -1,22 +1,29 @@
-# AppVideoDown（视频提取器）
+# AppVideoDown（视频备份助手）
 
-HarmonyOS（ArkTS / ArkUI）开发的视频链接解析与下载工具：粘贴分享链接，解析无水印原视频并保存到相册。
+HarmonyOS（ArkTS / ArkUI）开发的本地视频链接解析与个人备份工具：手动粘贴公开视频分享链接，解析并保存到相册；保存完成后给出明确提示。
 
-> 仅用于个人学习与备份，请尊重原作者版权。
-
-## 截图
-
-| 首页 | 视频号抓取 | 视频号抓取成功 |
-| --- | --- | --- |
-| ![首页](docs/screenshots/home.png) | ![视频号抓取](docs/screenshots/channels.png) | ![视频号抓取成功](docs/screenshots/channels-success.png) |
+> 仅用于个人学习与已获授权内容的备份，请勿传播或用于商业用途。应用不提供自有视频内容，不提供搜索、推荐或在线播放平台。
 
 ## 功能
 
-- **自动识别平台**：粘贴链接后自动识别 抖音 / 快手 / 微信视频 / 通用直链
-- **剪贴板粘贴**：支持系统安全粘贴按钮，检测到剪贴板新内容时给出提示并自动解析
-- **视频预览**：解析后展示视频标题、作者、分辨率、时长，并内嵌播放器预览
-- **保存到相册**：下载进度实时显示，一键保存无水印视频；支持复制视频直链
-- **视频号短链专用下载**：针对 `weixin.qq.com/sph/…` 短链，点「一键自动」后在元宝 WebView 中自动填入短链 → 发送 → 自动播放 → 抓取视频直链 → 保存到相册（在系统弹窗点「允许」即可）
+- **链接解析**：手动粘贴公开视频分享链接，识别链接类型并解析标题、作者、封面、分辨率、时长
+- **视频预览**：解析后内嵌播放器预览
+- **保存到相册**：实时显示下载进度，通过系统弹窗确认后写入系统相册，完成后显示「视频保存完毕」全屏提示与 Toast
+- **复制直链**：复制解析出的视频直链
+- **隐私政策与用户协议**：应用内可查看（首页底部入口）
+- **隐私合规**：仅申请网络权限；仅在点击系统 `PasteButton` 后读取剪贴板；不集成第三方 SDK，不收集个人信息
+
+## 官网与隐私政策
+
+- 官网（GitHub Pages）：https://andongdou188188.github.io/AppVideoDown/
+- 隐私政策：https://andongdou188188.github.io/AppVideoDown/privacy.html
+- 用户协议：https://andongdou188188.github.io/AppVideoDown/terms.html
+- 项目仓库：https://github.com/AnDouDou188188/AppVideoDown
+- 网页源码位于 `docs/`（`index.html`、`privacy.html`、`terms.html`、`style.css`），在 GitHub 仓库 Settings > Pages 中启用 `main` 分支 `/docs` 目录即可发布。
+
+## 应用市场资料
+
+华为应用市场（AppGallery）完整上架资料见 [`docs/appgallery/README.md`](docs/appgallery/README.md)，包含商店字段、隐私政策、用户协议、权限说明、审核指引、真机截图、应用图标与过审风险应对。
 
 ## 项目结构
 
@@ -24,15 +31,16 @@ HarmonyOS（ArkTS / ArkUI）开发的视频链接解析与下载工具：粘贴�
 entry/src/main/ets/
 ├── pages/
 │   ├── Index.ets           # 首页：链接解析、预览、保存
-│   └── ChannelsPage.ets    # 视频号短链专用抓取页
+│   └── PrivacyPage.ets     # 隐私政策与用户协议
 ├── components/
-│   └── ProcessingRing.ets  # 解析/保存/启动过渡动画
+│   ├── ProcessingRing.ets  # 解析/启动过渡动画
+│   └── SaveDonePanel.ets   # 保存完毕明确提示卡片
 ├── model/
 │   └── VideoInfo.ets       # 视频信息模型
 └── service/
-    ├── VideoParser.ets     # 抖音/快手/微信视频/通用链接解析
+    ├── VideoParser.ets     # 链接解析
     ├── VideoSaver.ets      # 视频下载与保存到相册
-    └── WechatChannels.ets  # 视频号短链解析
+    └── WechatChannels.ets  # 公开链接解析辅助
 ```
 
 ## 环境要求
@@ -44,18 +52,22 @@ entry/src/main/ets/
 
 ## 构建与运行
 
-1. 使用 DevEco Studio 打开项目，等待同步完成。
-2. 在 `File > Project Structure > Signing Configs` 中勾选 *Automatically generate signature*，使用自己的华为账号签名（仓库中不包含签名证书）。
-3. 连接真机或启动模拟器，运行 `entry` 模块。
+```powershell
+# 需保证 node 在 PATH 中（本机为 D:\DevEco Studio\tools\node）
+$env:PATH = "D:\DevEco Studio\tools\node;" + $env:PATH
 
-命令行方式：
-
-```bash
+# 调试构建
 devecocli build
+
+# 发布构建（使用 D:\com.ayf.videodown.cer 与 D:\videodownRelease.p7b）
+devecocli build --build-mode release --signing-config release --assemble-type assembleApp
+
+# 真机运行
 devecocli run --skip-build --device <设备序列号>
 ```
 
 ## 说明
 
-- `entry/src/main/resources/rawfile/enc.js` 与 `signer.html` 用于视频号直链解密与抓取辅助。
-- 各平台接口可能随官方更新而变化，解析失败时会给出提示或跳转到视频号专用抓取页。
+- 应用名称：视频备份助手；包名：com.ayf.videodown；当前版本：1.0.1（versionCode 1000001）。
+- 已移除 1.0.0 中的视频号自动抓取/解密页面与 `rawfile/enc.js`、`signer.html`，以满足应用市场合规要求。
+- 各平台接口可能随官方更新而变化，解析失败时会给出提示。

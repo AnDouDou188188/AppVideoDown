@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #1b1e2b;
+  background: #f6f7fc;
+  line-height: 1.75;
+}
+a { color: #4c5ff0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+header.site {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e8eaf4;
+}
+header.site .wrap { display: flex; align-items: center; height: 64px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: #1b1e2b; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+nav a { color: #4d5468; }
+nav a:hover { color: #4c5ff0; text-decoration: none; }
+.hero { padding: 64px 0 40px; text-align: center; }
+.hero .icon {
+  width: 128px; height: 128px; border-radius: 30px;
+  box-shadow: 0 18px 40px rgba(76,95,240,.22);
+  margin-bottom: 22px;
+}
+.hero h1 { font-size: 38px; margin: 0 0 12px; letter-spacing: .5px; }
+.hero p.sub { font-size: 17px; color: #5b6277; max-width: 640px; margin: 0 auto 24px; }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 8px; }
+.badge {
+  font-size: 13px; padding: 6px 12px; border-radius: 999px;
+  background: #eef1ff; color: #4c5ff0; font-weight: 600;
+}
+.btn-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.btn {
+  display: inline-block; padding: 11px 22px; border-radius: 12px;
+  font-size: 15px; font-weight: 600; color: #fff; background: #4c5ff0;
+  box-shadow: 0 8px 20px rgba(76,95,240,.22);
+}
+.btn.ghost { color: #1b1e2b; background: #fff; border: 1px solid #dfe3f5; box-shadow: none; }
+.btn:hover { text-decoration: none; opacity: .94; }
+section.card {
+  background: #fff; border-radius: 22px; padding: 28px;
+  box-shadow: 0 10px 30px rgba(30,35,70,.06);
+  margin: 18px 0;
+}
+section.card h2 { font-size: 22px; margin: 0 0 14px; }
+section.card h3 { font-size: 16px; margin: 18px 0 6px; }
+section.card p, section.card li { font-size: 15px; color: #4a5062; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.feature { background: #f8f9ff; border-radius: 16px; padding: 16px; }
+.feature .t { font-weight: 700; font-size: 15px; color: #1b1e2b; margin-bottom: 4px; }
+.feature .d { font-size: 13px; color: #5b6277; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.shots img { width: 100%; border-radius: 14px; border: 1px solid #e6e9f6; display: block; }
+.doc h1 { font-size: 28px; margin: 0 0 6px; }
+.doc .meta { color: #7a8195; font-size: 13px; margin-bottom: 22px; }
+.doc .notice { background: #f2f5ff; border-left: 3px solid #4c5ff0; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #4a5062; margin: 16px 0; }
+.doc h2 { font-size: 19px; margin: 26px 0 8px; }
+.doc h3 { font-size: 16px; margin: 18px 0 6px; }
+.doc p, .doc li { font-size: 14px; color: #3f4557; }
+.page { padding: 40px 0 60px; }
+.doc.card { background: #fff; border-radius: 22px; padding: 32px; box-shadow: 0 10px 30px rgba(30,35,70,.06); }
+footer.site { padding: 30px 0 50px; text-align: center; color: #8a90a3; font-size: 13px; }
+footer.site a { color: #6b72c9; }
+@media (max-width: 640px) {
+  .hero h1 { font-size: 30px; }
+  nav { gap: 12px; font-size: 13px; }
+  .doc.card { padding: 22px; }
+  section.card { padding: 20px; }
+}

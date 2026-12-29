@@ -1,7 +1,7 @@
 import { common } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
-import { router } from '@kit.ArkUI';
 import { ProcessingRing } from '../components/ProcessingRing';
+import { SaveDonePanel } from '../components/SaveDonePanel';
 import { VideoInfo } from '../model/VideoInfo';
 import { detectPlatform, extractUrl, parseVideoLink } from '../service/VideoParser';
 import { saveVideoToGallery } from '../service/VideoSaver';
@@ -24,43 +24,13 @@ struct Index {
   @State isSaving: boolean = false;
   @State savePercent: number = 0;
   @State previewFailed: boolean = false;
-  @State hasClipboardHint: boolean = false;
   @State showBoot: boolean = true;
   @State savedFx: boolean = false;
   private controller: VideoController = new VideoController();
   private scroller: Scroller = new Scroller();
-  private lastChangeCount: number = -1;
 
-  onPageShow(): void {
-    this.checkClipboard();
-  }
-
-  private toast(message: string): void {
-    this.getUIContext().getPromptAction().showToast({ message: message, duration: 2000 });
-  }
-
-  private checkClipboard(): void {
-    if (this.inputText.length > 0 || this.parsed || this.isParsing) {
-      this.hasClipboardHint = false;
-      return;
-    }
-    try {
-      let board: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-      let changeCount: number = board.getChangeCount();
-      if (changeCount === this.lastChangeCount) {
-        return;
-      }
-      this.lastChangeCount = changeCount;
-      board.hasData().then((hasData: boolean): void => {
-        if (this.inputText.length === 0 && !this.parsed) {
-          this.hasClipboardHint = hasData;
-        }
-      }).catch((): void => {
-        this.hasClipboardHint = false;
-      });
-    } catch (error) {
-      this.hasClipboardHint = false;
-    }
+  private toast(message: string, duration: number = 2000): void {
+    this.getUIContext().getPromptAction().showToast({ message: message, duration: duration });
   }
 
   private updatePlatform(text: string): void {
@@ -123,7 +93,6 @@ struct Index {
       }
       this.inputText = url;
       this.updatePlatform(url);
-      this.hasClipboardHint = false;
       this.errorText = '';
       this.startParse();
     } catch (error) {
@@ -137,7 +106,7 @@ struct Index {
     }
     let url: string = extractUrl(this.inputText);
     if (url.length === 0) {
-      this.errorText = '请先粘贴抖音、快手或微信视频分享链接';
+      this.errorText = '请先粘贴公开的视频分享链接';
       return;
     }
     this.isParsing = true;
@@ -159,7 +128,6 @@ struct Index {
       this.resolution = this.buildResolution(info.width, info.height);
       this.durationText = this.buildDuration(info.durationMs);
       this.parsed = true;
-      this.hasClipboardHint = false;
       setTimeout((): void => {
         this.scroller.scrollEdge(Edge.Bottom);
       }, 260);
@@ -168,12 +136,6 @@ struct Index {
         this.errorText = error.message;
       } else {
         this.errorText = '解析失败，请检查链接后重试';
-      }
-      let url: string = extractUrl(this.inputText);
-      if (url.indexOf('weixin.qq.com/sph') >= 0 || url.indexOf('/sph/') >= 0) {
-        AppStorage.setOrCreate('channelsLink', url);
-        this.hasClipboardHint = false;
-        router.pushUrl({ url: 'pages/ChannelsPage' });
       }
     } finally {
       this.isParsing = false;
@@ -235,7 +197,7 @@ struct Index {
       );
       if (saved) {
         this.savedFx = true;
-        this.toast('已保存到相册');
+        this.toast('视频保存完毕，已存入相册', 3000);
       } else {
         this.toast('已取消保存');
       }
@@ -266,12 +228,12 @@ struct Index {
         .height(44)
         .borderRadius(14)
       Column({ space: 3 }) {
-        Text('视频提取器')
+        Text('视频备份助手')
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.text_primary'))
           .width('100%')
-        Text('粘贴链接，提取无水印原视频')
+        Text('粘贴公开链接，保存原视频备份')
           .fontSize(12)
           .fontColor($r('app.color.text_secondary'))
           .width('100%')
@@ -320,7 +282,7 @@ struct Index {
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
-      TextArea({ text: this.inputText, placeholder: '在这里粘贴抖音 / 快手 / 微信视频分享链接' })
+      TextArea({ text: this.inputText, placeholder: '在这里粘贴公开的视频分享链接' })
         .fontSize(14)
         .fontColor($r('app.color.text_primary'))
         .placeholderColor($r('app.color.text_tertiary'))
@@ -336,22 +298,6 @@ struct Index {
             this.errorText = '';
           }
         })
-
-      if (this.hasClipboardHint && this.inputText.length === 0) {
-        Row({ space: 6 }) {
-          Circle({ width: 6, height: 6 })
-            .fill($r('app.color.brand'))
-          Text('检测到剪贴板有新内容，点「粘贴」即可自动识别')
-            .fontSize(12)
-            .fontColor($r('app.color.brand'))
-            .layoutWeight(1)
-        }
-        .width('100%')
-        .alignItems(VerticalAlign.Center)
-        .padding({ left: 10, right: 10, top: 8, bottom: 8 })
-        .backgroundColor($r('app.color.brand_soft'))
-        .borderRadius(10)
-      }
 
       Row({ space: 10 }) {
         PasteButton({
@@ -446,34 +392,11 @@ struct Index {
       }
       .width('100%')
       .alignItems(VerticalAlign.Center)
-
-      if (this.needsChannelsHelper()) {
-        Row({ space: 6 }) {
-          Text('用「视频号解析」下载短链视频 →')
-            .fontSize(13)
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.brand'))
-        }
-        .width('100%')
-        .justifyContent(FlexAlign.Center)
-        .padding({ top: 8, bottom: 8 })
-        .backgroundColor($r('app.color.brand_soft'))
-        .borderRadius(10)
-        .onClick(() => {
-          router.pushUrl({ url: 'pages/ChannelsPage' });
-        })
-      }
     }
     .width('100%')
     .padding(12)
     .backgroundColor($r('app.color.error_bg'))
     .borderRadius(14)
-  }
-
-  private needsChannelsHelper(): boolean {
-    let text: string = this.errorText;
-    return text.indexOf('视频号') >= 0 || text.indexOf('token') >= 0 ||
-      text.indexOf('短链') >= 0;
   }
 
   @Builder
@@ -609,23 +532,22 @@ struct Index {
         .fontColor($r('app.color.text_primary'))
         .width('100%')
 
-      this.stepRow('1', '复制分享链接', '在抖音、快手、微信视频中复制视频链接')
+      this.stepRow('1', '复制公开链接', '复制您有权备份的公开视频分享链接')
       Divider().color($r('app.color.divider')).strokeWidth(0.5)
-      this.stepRow('2', '粘贴并解析', '点「粘贴」读取剪贴板，自动解析原视频')
+      this.stepRow('2', '粘贴并解析', '点「粘贴」读取剪贴板，解析视频信息')
       Divider().color($r('app.color.divider')).strokeWidth(0.5)
-      this.stepRow('3', '保存到相册', '预览确认后，一键保存无水印视频')
+      this.stepRow('3', '保存到相册', '预览确认后，保存视频备份到相册')
 
       Divider().color($r('app.color.divider')).strokeWidth(0.5)
 
       Column({ space: 10 }) {
-        Text('支持平台')
+        Text('适用链接')
           .fontSize(12)
           .fontColor($r('app.color.text_secondary'))
           .width('100%')
         Row({ space: 8 }) {
-          this.metaChip('抖音')
-          this.metaChip('快手')
-          this.metaChip('微信视频')
+          this.metaChip('公开短视频')
+          this.metaChip('公开网页')
           this.metaChip('通用直链')
         }
         .width('100%')
@@ -712,45 +634,6 @@ struct Index {
     .shadow({ radius: 18, color: '#1A000000', offsetX: 0, offsetY: -4 })
   }
 
-  @Builder
-  channelsEntry() {
-    Row({ space: 10 }) {
-      Text('微')
-        .fontSize(13)
-        .fontWeight(FontWeight.Bold)
-        .fontColor(Color.White)
-        .width(26)
-        .height(26)
-        .textAlign(TextAlign.Center)
-        .backgroundColor('#07C160')
-        .borderRadius(13)
-      Column({ space: 2 }) {
-        Text('视频号短链专用下载')
-          .fontSize(14)
-          .fontWeight(FontWeight.Medium)
-          .fontColor($r('app.color.text_primary'))
-          .width('100%')
-        Text('weixin.qq.com/sph 短链 → 直链 → 解密保存')
-          .fontSize(11)
-          .fontColor($r('app.color.text_secondary'))
-          .width('100%')
-      }
-      .alignItems(HorizontalAlign.Start)
-      .layoutWeight(1)
-      Text('›')
-        .fontSize(20)
-        .fontColor($r('app.color.text_tertiary'))
-    }
-    .width('100%')
-    .padding(14)
-    .backgroundColor($r('app.color.card_bg'))
-    .borderRadius(16)
-    .alignItems(VerticalAlign.Center)
-    .onClick(() => {
-      router.pushUrl({ url: 'pages/ChannelsPage' });
-    })
-  }
-
   build() {
     Stack({ alignContent: Alignment.Bottom }) {
       Column()
@@ -762,7 +645,6 @@ struct Index {
         Column({ space: 16 }) {
           this.headerSection()
           this.inputCard()
-          this.channelsEntry()
           if (this.errorText.length > 0) {
             this.errorSection()
           }
@@ -771,12 +653,24 @@ struct Index {
           } else {
             this.guideCard()
           }
-          Text('仅用于个人学习与备份，请尊重原作者版权')
+          Text('仅用于个人学习与已获授权的视频备份，请勿传播或用于商业用途')
             .fontSize(11)
             .fontColor($r('app.color.text_tertiary'))
             .textAlign(TextAlign.Center)
             .width('100%')
-            .margin({ top: 4, bottom: this.parsed ? 110 : 28 })
+            .margin({ top: 4 })
+          Text('查看《隐私政策与用户协议》')
+            .fontSize(12)
+            .fontColor($r('app.color.brand'))
+            .textAlign(TextAlign.Center)
+            .width('100%')
+            .margin({ bottom: this.parsed ? 110 : 28 })
+            .onClick(() => {
+              try {
+                this.getUIContext().getRouter().pushUrl({ url: 'pages/PrivacyPage' });
+              } catch (error) {
+              }
+            })
         }
         .width('100%')
         .padding({ left: 20, right: 20 })
@@ -803,10 +697,10 @@ struct Index {
 
       if (this.savedFx) {
         Column() {
-          ProcessingRing({
-            label: '已保存',
-            countdownFrom: 3,
-            onDone: (): void => {
+          SaveDonePanel({
+            titleText: '视频保存完毕',
+            subtitleText: '已存入手机相册，可在相册中查看',
+            onClose: (): void => {
               this.savedFx = false;
             }
           })
@@ -814,8 +708,11 @@ struct Index {
         .width('100%')
         .height('100%')
         .justifyContent(FlexAlign.Center)
-        .backgroundColor('rgba(0,0,0,0.55)')
+        .backgroundColor('rgba(0,0,0,0.62)')
         .hitTestBehavior(HitTestMode.Block)
+        .onClick(() => {
+          this.savedFx = false;
+        })
       }
 
       if (this.showBoot) {
