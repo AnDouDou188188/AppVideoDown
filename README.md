@@ -7,6 +7,7 @@ HarmonyOS（ArkTS / ArkUI）开发的本地视频链接解析与个人备份工�
 ## 功能
 
 - **链接解析**：手动粘贴公开视频分享链接，识别链接类型并解析标题、作者、封面、分辨率、时长
+- **视频号短链提取**：首页「视频号短链专用下载」进入元宝 WebView，登录元宝后点「一键自动」完成短链填入、发送、自动播放、抓取直链并保存到相册（依赖 `rawfile/enc.js` 与 `signer.html`）
 - **视频预览**：解析后内嵌播放器预览
 - **保存到相册**：实时显示下载进度，通过系统弹窗确认后写入系统相册，完成后显示「视频保存完毕」全屏提示与 Toast
 - **复制直链**：复制解析出的视频直链
@@ -32,7 +33,9 @@ HarmonyOS（ArkTS / ArkUI）开发的本地视频链接解析与个人备份工�
 entry/src/main/ets/
 ├── pages/
 │   ├── Index.ets           # 首页：链接解析、预览、保存
-│   └── PrivacyPage.ets     # 隐私政策与用户协议
+│   ├── ChannelsPage.ets    # 视频号短链专用抓取页（元宝登录/自动抓取/解密保存）
+│   ├── PrivacyPage.ets     # 隐私政策与用户协议
+│   └── FeedbackPage.ets    # 问题反馈
 ├── components/
 │   ├── ProcessingRing.ets  # 解析/启动过渡动画
 │   └── SaveDonePanel.ets   # 保存完毕明确提示卡片
@@ -70,5 +73,5 @@ devecocli run --skip-build --device <设备序列号>
 ## 说明
 
 - 应用名称：视频备份助手；包名：com.ayf.videodown；当前版本：1.0.1（versionCode 1000001）。
-- 已移除 1.0.0 中的视频号自动抓取/解密页面与 `rawfile/enc.js`、`signer.html`，以满足应用市场合规要求。
+- `entry/src/main/resources/rawfile/enc.js` 与 `signer.html` 用于视频号直链解密与抓取辅助，`ChannelsPage.ets` 实现元宝登录态、WebView 抓包、自动填入/发送/播放/抓取/保存流程。
 - 各平台接口可能随官方更新而变化，解析失败时会给出提示。

@@ -144,6 +144,11 @@ struct Index {
       } else {
         this.errorText = '解析失败，请检查链接后重试';
       }
+      let url: string = extractUrl(this.inputText);
+      if (url.indexOf('weixin.qq.com/sph') >= 0 || url.indexOf('/sph/') >= 0) {
+        AppStorage.setOrCreate('channelsLink', url);
+        this.openPage('pages/ChannelsPage');
+      }
     } finally {
       this.isParsing = false;
     }
@@ -399,11 +404,34 @@ struct Index {
       }
       .width('100%')
       .alignItems(VerticalAlign.Center)
+
+      if (this.needsChannelsHelper()) {
+        Row({ space: 6 }) {
+          Text('用「视频号解析」下载短链视频 →')
+            .fontSize(13)
+            .fontWeight(FontWeight.Medium)
+            .fontColor($r('app.color.brand'))
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.Center)
+        .padding({ top: 8, bottom: 8 })
+        .backgroundColor($r('app.color.brand_soft'))
+        .borderRadius(10)
+        .onClick(() => {
+          this.openPage('pages/ChannelsPage');
+        })
+      }
     }
     .width('100%')
     .padding(12)
     .backgroundColor($r('app.color.error_bg'))
     .borderRadius(14)
+  }
+
+  private needsChannelsHelper(): boolean {
+    let text: string = this.errorText;
+    return text.indexOf('视频号') >= 0 || text.indexOf('token') >= 0 ||
+      text.indexOf('短链') >= 0;
   }
 
   @Builder
@@ -641,6 +669,45 @@ struct Index {
     .shadow({ radius: 18, color: '#1A000000', offsetX: 0, offsetY: -4 })
   }
 
+  @Builder
+  channelsEntry() {
+    Row({ space: 10 }) {
+      Text('微')
+        .fontSize(13)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(Color.White)
+        .width(26)
+        .height(26)
+        .textAlign(TextAlign.Center)
+        .backgroundColor('#07C160')
+        .borderRadius(13)
+      Column({ space: 2 }) {
+        Text('视频号短链专用下载')
+          .fontSize(14)
+          .fontWeight(FontWeight.Medium)
+          .fontColor($r('app.color.text_primary'))
+          .width('100%')
+        Text('weixin.qq.com/sph 短链 → 直链 → 解密保存')
+          .fontSize(11)
+          .fontColor($r('app.color.text_secondary'))
+          .width('100%')
+      }
+      .alignItems(HorizontalAlign.Start)
+      .layoutWeight(1)
+      Text('›')
+        .fontSize(20)
+        .fontColor($r('app.color.text_tertiary'))
+    }
+    .width('100%')
+    .padding(14)
+    .backgroundColor($r('app.color.card_bg'))
+    .borderRadius(16)
+    .alignItems(VerticalAlign.Center)
+    .onClick(() => {
+      this.openPage('pages/ChannelsPage');
+    })
+  }
+
   build() {
     Stack({ alignContent: Alignment.Bottom }) {
       Column()
@@ -652,6 +719,7 @@ struct Index {
         Column({ space: 16 }) {
           this.headerSection()
           this.inputCard()
+          this.channelsEntry()
           if (this.errorText.length > 0) {
             this.errorSection()
           }

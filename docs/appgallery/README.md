@@ -37,6 +37,6 @@
 - 新增 1.0.1 发布签名配置 `release`，使用 `D:\com.ayf.videodown.cer` 与 `D:\videodownRelease.p7b`，已成功打出 release 签名 `.app`。
 - 保存完成提示升级为明确的全屏成功卡片（「视频保存完毕 / 已存入手机相册，可在相册中查看」）+ 3 秒 Toast。
 - 移除了启动/页面显示时自动读取剪贴板的行为，改为仅在用户点击系统 `PasteButton` 后读取。
-- 移除「视频号短链抓取/解密」页面与 `rawfile/enc.js`、`signer.html`，去掉「无水印」「解密」「抓取」等高风险文案。
+- 保留/恢复「视频号短链抓取/解密」页面（`ChannelsPage.ets`）与 `rawfile/enc.js`、`signer.html`；该功能为审核高风险项，详见 `08-过审风险与应对.md`。
 - 新增应用内《隐私政策与用户协议》页面与「问题反馈」页面：首页底部可进入反馈页，填写描述后复制反馈内容或前往 GitHub Issues 提交。
 - 官网与隐私政策已发布到 GitHub Pages：`https://andoudou188188.github.io/AppVideoDown/`。
